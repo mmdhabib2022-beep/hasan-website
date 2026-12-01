@@ -57,6 +57,88 @@ nav.show-menu{display:flex}
 section{padding:55px 6%}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+
+/* Premium Order Form */
+#order .contact-card {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 28px;
+  background: linear-gradient(145deg, #14243d, #0b1528);
+  border: 1px solid rgba(0, 230, 160, 0.35);
+  border-radius: 22px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+#order form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+#order label {
+  color: #00e6a0;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+#order input,
+#order select,
+#order textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  color: #fff;
+  background: #091326;
+  border: 1px solid #31506b;
+  border-radius: 12px;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+#order input:focus,
+#order select:focus,
+#order textarea:focus {
+  border-color: #00e6a0;
+  box-shadow: 0 0 0 3px rgba(0, 230, 160, 0.15);
+}
+
+#order textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+#order .btn {
+  margin-top: 12px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  color: #071525;
+  background: linear-gradient(90deg, #00e6a0, #00bfff);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#order .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 191, 255, 0.25);
+}
+
+#order #orderMessage {
+  color: #00e6a0;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  #order .contact-card {
+    padding: 18px;
+    margin: 20px 5px;
+  }
+}
+
 </style>
 </head>
 
@@ -178,6 +260,33 @@ section{padding:55px 6%}
   </div>
 </section>
 
+<section id="order">
+  <h2 class="section-title">Website Order Form | অর্ডার ফর্ম</h2>
+  <p class="section-intro">আপনার ওয়েবসাইটের প্রয়োজনীয় তথ্য লিখুন।</p>
+
+  <div class="contact-card">
+    <form id="orderForm">
+      <label for="customerName">আপনার নাম</label>
+      <input type="text" id="customerName" placeholder="আপনার নাম লিখুন" required>
+
+      <label for="websiteType">ওয়েবসাইটের ধরন</label>
+      <select id="websiteType" required>
+        <option value="">নির্বাচন করুন</option>
+        <option>Personal Website</option>
+        <option>Business Website</option>
+        <option>Landing Page</option>
+        <option>Custom Website</option>
+      </select>
+
+      <label for="projectDetails">আপনার প্রয়োজন</label>
+      <textarea id="projectDetails" rows="4" placeholder="কেমন ওয়েবসাইট চান, লিখুন..." required></textarea>
+
+      <button class="btn" type="submit">Review Order</button>
+      <p id="orderMessage" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <section id="contact">
   <h2 class="section-title">Contact Me | যোগাযোগ</h2>
   <p class="section-intro">Have a project idea? Feel free to contact me.</p>
@@ -212,6 +321,21 @@ menuToggle.addEventListener("click",()=>{
 navMenu.querySelectorAll("a").forEach(link=>{
   link.addEventListener("click",()=>navMenu.classList.remove("show-menu"));
 });
+const orderForm = document.getElementById("orderForm");
+if (orderForm) {
+  orderForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const type = document.getElementById("websiteType").value;
+    const details = document.getElementById("projectDetails").value.trim();
+
+    document.getElementById("orderMessage").textContent =
+      "আপনার অর্ডারের তথ্য প্রস্তুত হয়েছে। " +
+      (name ? "নাম: " + name + " | " : "") +
+      "ওয়েবসাইট: " + type + " | প্রয়োজন: " + details;
+  });
+}
 </script>
 </body>
 </html>
